@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How To Actually Use Fable 5 — @aiwithunnati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#C41E1E;
+    --red-dark:#8E1414;
+    --cream:#F5EFE4;
+    --black:#141210;
+    --black-soft:#1E1B18;
+    --line: rgba(20,18,16,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--black);
+    font-family:'DM Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  /* HERO */
+  .hero{
+    background:var(--black);
+    color:var(--cream);
+    padding:90px 24px 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-120px; top:-120px;
+    width:340px; height:340px;
+    border-radius:50%;
+    background:var(--red);
+    opacity:0.25;
+    filter:blur(10px);
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:700;
+    margin-bottom:18px;
+    position:relative;
+  }
+  .hero h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(38px, 7vw, 64px);
+    line-height:1.02;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    max-width:640px;
+    position:relative;
+  }
+  .hero h1 span{color:var(--red);}
+  .hero p{
+    margin-top:22px;
+    font-size:17px;
+    color:rgba(245,239,228,0.75);
+    max-width:520px;
+    position:relative;
+  }
+  .hero-meta{
+    margin-top:36px;
+    display:flex;
+    gap:28px;
+    font-size:13px;
+    color:rgba(245,239,228,0.55);
+    position:relative;
+  }
+  .hero-meta strong{color:var(--cream); font-weight:700;}
+
+  /* SOURCE STRIP */
+  .source{
+    background:var(--red);
+    color:var(--cream);
+    padding:16px 24px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+  }
+  .source a{color:var(--cream); text-decoration:underline; text-underline-offset:3px;}
+
+  /* SECTIONS */
+  .content{padding:64px 0 40px;}
+  .intro{font-size:17px; color:rgba(20,18,16,0.75); margin-bottom:56px; max-width:600px;}
+  .intro b{color:var(--black);}
+
+  .point{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:20px;
+    padding:36px 0;
+    border-top:1px solid var(--line);
+  }
+  .point:last-of-type{border-bottom:1px solid var(--line);}
+  .num{
+    font-family:'Anton', sans-serif;
+    font-size:52px;
+    color:var(--red);
+    line-height:1;
+  }
+  .point-title{
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin-bottom:10px;
+    line-height:1.15;
+  }
+  .point-body{font-size:15.5px; color:rgba(20,18,16,0.82);}
+  .point-body b{color:var(--black); background:rgba(196,30,30,0.12); padding:0 3px;}
+  .tag{
+    display:inline-block;
+    margin-top:14px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--red-dark);
+    border:1px solid var(--red);
+    border-radius:20px;
+    padding:5px 12px;
+  }
+
+  /* CALLOUT */
+  .callout{
+    background:var(--black-soft);
+    color:var(--cream);
+    border-radius:6px;
+    padding:30px 28px;
+    margin:56px 0;
+  }
+  .callout .eyebrow{margin-bottom:10px;}
+  .callout p{font-size:15px; color:rgba(245,239,228,0.85);}
+  .callout code{
+    background:rgba(196,30,30,0.25);
+    color:#FFD8D8;
+    padding:2px 8px;
+    border-radius:4px;
+    font-family:monospace;
+  }
+
+  /* CTA */
+  .cta{
+    background:var(--red);
+    color:var(--cream);
+    text-align:center;
+    padding:64px 24px;
+    margin-top:20px;
+  }
+  .cta h2{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(28px,5vw,40px);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .cta p{font-size:15px; color:rgba(245,239,228,0.85); max-width:420px; margin:0 auto 26px;}
+  .handle{
+    display:inline-block;
+    font-weight:700;
+    font-size:15px;
+    background:var(--cream);
+    color:var(--black);
+    padding:12px 26px;
+    border-radius:30px;
+    letter-spacing:0.02em;
+  }
+
+  footer{
+    background:var(--black);
+    color:rgba(245,239,228,0.4);
+    text-align:center;
+    font-size:12px;
+    padding:26px;
+    letter-spacing:0.04em;
+  }
+
+  @media(max-width:520px){
+    .point{grid-template-columns:56px 1fr; gap:14px;}
+    .num{font-size:38px;}
+    .hero{padding:70px 20px 54px;}
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">@aiwithunnati Ã— Guide</div>
+      <h1>How To Actually Use <span>Fable 5</span></h1>
+      <p>Anthropic brought Fable 5 back and released an official prompting guide for it. Here's everything in it that actually matters — simplified.</p>
+      <div class="hero-meta">
+        <div><strong>4</strong> core shifts</div>
+        <div><strong>1</strong> official source</div>
+        <div><strong>0</strong> guesswork</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="source">
+    Straight from Anthropic's own docs → <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5" target="_blank">Prompting Claude Fable 5</a>
+  </div>
+
+  <section class="content">
+    <div class="wrap">
+
+      <p class="intro">Fable 5 isn't just "a better model" — it's built to be used differently. Anthropic's own guide says prompts and habits that worked on older Claude models can actually <b>lower</b> Fable 5's output quality. Here's what to do instead.</p>
+
+      <div class="point">
+        <div class="num">01</div>
+        <div>
+          <div class="point-title">Stop Over-Explaining Yourself</div>
+          <div class="point-body">Your old 10-step, super-detailed prompts? Fable 5 doesn't need them. Anthropic says prompts and skills built for older models are often <b>too prescriptive</b> for Fable 5, and can actually degrade its output. Give it the goal, trust it with the how.</div>
+          <span class="tag">Section: Refactor Existing Prompts &amp; Skills</span>
+        </div>
+      </div>
+
+      <div class="point">
+        <div class="num">02</div>
+        <div>
+          <div class="point-title">Let It Run Agents In Parallel</div>
+          <div class="point-body">Fable 5 spins up <b>multiple subagents on its own</b>, each handling a different part of your task at the same time — instead of doing everything one step at a time. At higher effort, a single request can keep working for minutes to hours on its own, so you're not checking in every minute.</div>
+          <span class="tag">Section: Parallel Subagents</span>
+        </div>
+      </div>
+
+      <div class="point">
+        <div class="num">03</div>
+        <div>
+          <div class="point-title">Give It A Memory File</div>
+          <div class="point-body">This one's underrated. Hand it a simple <b>markdown file</b>, and it starts logging lessons from previous runs — what worked, what didn't, corrections made along the way. Next time it works on something similar, it's not starting from zero.</div>
+          <span class="tag">Section: Memory</span>
+        </div>
+      </div>
+
+      <div class="point">
+        <div class="num">04</div>
+        <div>
+          <div class="point-title">Make It Audit Itself</div>
+          <div class="point-body">On long runs, you can tell Fable 5 to <b>audit its own progress against real tool results</b> before reporting back. In Anthropic's own testing, this nearly eliminated what they call "fabricated status reports" — in plain English, the model claiming something's done when it actually isn't.</div>
+          <span class="tag">Section: Ground Progress Claims During Long Runs</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="eyebrow">Quick Note</div>
+        <p>This isn't a "use this for every model" guide — it's <b>specific to Fable 5 and Mythos 5</b>. Anthropic treats it as a separate playbook from their general prompting best practices, so don't drag your old habits over blindly. Old prompt, new model, different rules.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Want More Guides<br>Like This?</h2>
+    <p>I break down every new AI drop like this — no fluff, fact-checked, straight from the source.</p>
+    <div class="handle">@aiwithunnati</div>
+  </section>
+
+  <footer>
+    MAESTER LABS &nbsp;·&nbsp; AI, SIMPLIFIED &nbsp;·&nbsp; 2026<br>
+    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5" target="_blank" style="color:rgba(245,239,228,0.55); text-decoration:underline;">Read the original Anthropic guide →</a>
+  </footer>
+
+</body>
+</html>
