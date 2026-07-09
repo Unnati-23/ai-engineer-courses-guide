@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>SWE → Forward Deployed Engineer | The Complete 16-Week Roadmap | Unnati Tripathi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light only;
+    --cream:#FAF3E6;
+    --cream2:#EFE5D2;
+    --red:#C0202C;
+    --red-dim:#8F1620;
+    --black:#1A1A1A;
+    --ink:#2A2420;
+    --line:rgba(26,26,26,0.14);
+    --p1:#4B4FD1; /* phase 1 - indigo */
+    --p2:#2C7DA0; /* phase 2 - teal */
+    --p3:#C0202C; /* phase 3 - red */
+    --p4:#C1791F; /* phase 4 - amber */
+    --p5:#3C7A4B; /* phase 5 - green */
+    --pb:#6B3FA0; /* bonus - purple */
+  }
+  html{ color-scheme: light only; background:var(--cream); }
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'DM Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--red); text-decoration:none; border-bottom:1px solid rgba(192,32,44,0.35); }
+  a:hover{ border-bottom-color:var(--red); }
+  .display{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 24px; }
+
+  /* NAV */
+  nav{
+    background:var(--black);
+    padding:18px 24px;
+    display:flex;
+    justify-content:center;
+    position:sticky; top:0; z-index:50;
+    border-bottom:3px solid var(--red);
+  }
+  nav .brand{
+    font-family:'Anton', sans-serif;
+    color:var(--cream);
+    font-size:15px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+  }
+  nav .brand span{ color:var(--red); }
+
+  /* HERO */
+  header.hero{
+    background:var(--black);
+    color:var(--cream);
+    padding:56px 0 60px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:6px solid var(--red);
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; right:-90px; top:-90px;
+    width:280px; height:280px;
+    border:2px solid var(--red);
+    border-radius:50%;
+    opacity:0.3;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--red); font-weight:700; margin-bottom:20px;
+  }
+  h1.title{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(36px,8vw,64px);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  h1.title .accent{ color:var(--red); }
+  .hero p.sub{
+    font-size:16px; max-width:560px; color:rgba(250,243,230,0.82);
+    margin-bottom:26px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .chip{
+    font-size:12px; font-weight:600; padding:7px 14px;
+    border:1px solid rgba(250,243,230,0.3); border-radius:999px;
+    color:rgba(250,243,230,0.9);
+  }
+
+  section{ padding:44px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  h2.h2{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(24px,5vw,34px);
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:12px;
+  }
+  h2.h2 .sq{ width:14px; height:14px; background:var(--red); flex-shrink:0; }
+  h2.h2 .sq.blk{ background:var(--black); }
+
+  h3.h3{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:19px;
+    color:var(--red-dim);
+    margin:22px 0 10px;
+    letter-spacing:0.01em;
+  }
+
+  p{ margin-bottom:12px; font-size:15.5px; }
+  ul.list{ margin:0 0 12px 0; padding-left:0; list-style:none; }
+  ul.list li{
+    font-size:15px; padding-left:20px; position:relative; margin-bottom:7px;
+  }
+  ul.list li::before{
+    content:"—"; position:absolute; left:0; color:var(--red);
+  }
+  .lead{ font-size:16.5px; color:var(--ink); }
+
+  /* TABLE */
+  table{ width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:14px; }
+  th{
+    background:var(--black); color:var(--cream); text-align:left;
+    padding:10px 12px; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  td{ padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td{ background:rgba(26,26,18,0.03); }
+  .key{ color:var(--red); font-weight:700; font-size:12px; }
+
+  /* PHASE BANNER */
+  .phase-banner{
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+    padding:20px 22px; border-radius:10px; color:#fff; margin:6px 0 20px;
+    flex-wrap:wrap;
+  }
+  .phase-banner .tag{ font-size:11px; letter-spacing:0.15em; text-transform:uppercase; opacity:0.85; }
+  .phase-banner .name{ font-family:'Anton', sans-serif; font-size:clamp(20px,4vw,28px); font-weight:400; }
+  .phase-banner .weeks{
+    background:rgba(0,0,0,0.28); padding:8px 14px; border-radius:999px;
+    font-size:13px; font-weight:700; white-space:nowrap;
+  }
+  .goal{
+    font-size:14.5px; font-style:italic; color:var(--red-dim);
+    border-left:3px solid var(--red); padding-left:12px; margin-bottom:18px;
+  }
+
+  /* MILESTONE BOX */
+  .milestone{
+    background:var(--cream2); border:2px solid var(--black); border-radius:10px;
+    padding:20px 22px; margin:20px 0;
+  }
+  .milestone .m-tag{
+    font-family:'Anton', sans-serif; color:var(--red); font-size:16px; margin-bottom:12px;
+  }
+  .milestone .skills{ margin-top:12px; font-size:13.5px; font-weight:600; color:var(--ink); }
+  .milestone .skills b{ color:var(--red-dim); }
+
+  /* NEW ADDITION FLAG */
+  .newbox{
+    background:#fff; border-left:4px solid var(--p5); border-radius:0 8px 8px 0;
+    padding:14px 16px; margin:14px 0;
+  }
+  .newbox .flag{
+    font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--p5); margin-bottom:6px;
+  }
+
+  /* TIMELINE */
+  .tl-row{ display:flex; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .tl-row .wk{ font-weight:800; color:var(--red); min-width:64px; }
+
+  /* SKILL STACK */
+  .stack-cat{ font-weight:700; color:var(--red-dim); }
+
+  footer{
+    background:var(--black); color:rgba(250,243,230,0.75);
+    padding:36px 24px; text-align:center; font-size:13px;
+  }
+  footer .handle{ color:var(--red); font-weight:700; }
+  footer .name{ color:var(--cream); font-weight:700; }
+
+  @media (max-width:600px){
+    .phase-banner{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="brand">AI WITH <span>UNNATI</span></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Career Roadmap · SWE → AI</div>
+    <h1 class="title">From Software Engineer<br>to <span class="accent">Forward Deployed<br>Engineer</span> in 16 Weeks</h1>
+    <p class="sub">The exact roadmap for engineers who already know how to ship code and want to become the person enterprises trust to walk in, understand a messy problem, and hand back a working AI system.</p>
+    <div class="hero-meta">
+      <span class="chip">16 Weeks</span>
+      <span class="chip">5 Phases + Bonus DSA Track</span>
+      <span class="chip">4 Milestone Projects</span>
+      <span class="chip">No Fine-Tuning Required</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2 class="h2"><span class="sq"></span>What Is a Forward Deployed Engineer?</h2>
+  <p class="lead">A <b>Forward Deployed Engineer (FDE)</b> lives at the intersection of engineering and the customer. You build working prototypes directly with enterprise clients, translate messy business problems into AI solutions, and hand off production-grade systems — all while explaining model behaviour, limitations, and trade-offs in plain English.</p>
+  <p>The term was coined at Palantir, where FDEs were embedded directly with clients to ship software on-site. It's since been adopted by AI-native companies — OpenAI, Anthropic, Scale AI — for the same core job: sit with the customer until the product works for them, not just in a demo.</p>
+
+  <h3 class="h3">Roles You'll Be Ready For</h3>
+  <table>
+    <tr><td>Forward Deployed Engineer</td><td>Solutions Engineer (AI)</td><td>AI Solutions Architect</td></tr>
+    <tr><td>Technical Customer Success (AI)</td><td>Applied AI Engineer</td><td>AI Implementation Engineer</td></tr>
+  </table>
+
+  <h3 class="h3">What You Already Know (Your Superpower)</h3>
+  <table>
+    <tr><th>Engineering</th><th>Cloud</th><th>DevOps</th></tr>
+    <tr><td>REST APIs & GraphQL</td><td>Azure / AWS / GCP (compute, storage)</td><td>Docker & Kubernetes basics</td></tr>
+    <tr><td>System Design</td><td>IAM & Access Control</td><td>CI/CD (GitHub Actions / Jenkins)</td></tr>
+    <tr><td>Git & Testing</td><td>Managed services (blob/S3)</td><td>Monitoring & Alerting</td></tr>
+    <tr><td>SQL & Databases</td><td>—</td><td>Infra-as-Code basics</td></tr>
+  </table>
+  <p style="font-style:italic;color:var(--red-dim);font-size:14px;">Most AI failures are engineering failures — bad error handling, untested pipelines, no observability. Your SWE background is a genuine competitive advantage.</p>
+
+  <h3 class="h3">Roadmap Overview</h3>
+  <table>
+    <tr><th>Phase</th><th>Topic</th><th>Weeks</th></tr>
+    <tr><td><b>Phase 1</b></td><td>AI Foundations + LLM APIs</td><td>1–3</td></tr>
+    <tr><td><b>Phase 2</b></td><td>Rapid Prototyping + Customer Discovery + Scoping</td><td>4–7</td></tr>
+    <tr><td><b>Phase 3</b></td><td>Agents + Enterprise Integration + Deployment Models</td><td>8–11</td></tr>
+    <tr><td><b>Phase 4</b></td><td>Evaluation + Production Handoff</td><td>12–15</td></tr>
+    <tr><td><b>Phase 5</b></td><td>Capstone, Portfolio & Job Prep</td><td>16</td></tr>
+    <tr><td><b>Phase Bonus</b></td><td>DSA for the Coding Round</td><td>Parallel</td></tr>
+  </table>
+</section>
+
+<!-- PHASE 1 -->
+<section>
+  <div class="phase-banner" style="background:var(--p1);">
+    <div><div class="tag">Phase 1</div><div class="name">AI Foundations + LLM APIs</div></div>
+    <div class="weeks">Weeks 1–3</div>
+  </div>
+  <p class="goal">Goal: Understand how LLMs work, call them correctly, and build a RAG pipeline from scratch without frameworks.</p>
+
+  <h3 class="h3">LLM Internals (Intuition, Not Math)</h3>
+  <ul class="list">
+    <li>Tokens, context windows, temperature, top-p</li>
+    <li>Training vs inference — why models hallucinate</li>
+    <li>AI vs ML vs Generative AI — the mental model shift</li>
+    <li>Embeddings — converting text to vectors, cosine similarity</li>
+    <li>Non-determinism: same prompt → different output every time. Build for this from day one</li>
+  </ul>
+
+  <h3 class="h3">LLM APIs</h3>
+  <ul class="list">
+    <li>OpenAI & Anthropic: authentication, chat completions, streaming responses, error handling</li>
+    <li>Structured outputs: JSON mode / XML tags — never regex-parse free text in production</li>
+    <li>Few-shot prompting, chain-of-thought (ask the model to reason step by step)</li>
+    <li>System prompts vs user prompts vs assistant prefill</li>
+  </ul>
+
+  <h3 class="h3">RAG Pipeline (From Scratch — No LangChain Yet)</h3>
+  <ul class="list">
+    <li>Full loop: ingest docs → chunk text → embed chunks → store in vector DB → retrieve top-k → pass to LLM → return grounded answer</li>
+    <li>Chunking strategies: fixed-size, semantic, document-aware</li>
+    <li>Hybrid search: BM25 (keyword) + dense (embedding) retrieval</li>
+    <li>Vector DBs: Chroma (local, zero config) → Pinecone or Weaviate (managed cloud)</li>
+  </ul>
+
+  <h3 class="h3">System Design Lens</h3>
+  <ul class="list">
+    <li>Token budget management: input + output tokens affect cost and latency</li>
+    <li>Context window limits: what happens when you exceed them</li>
+    <li>Chunking strategy trade-offs: smaller chunks = better precision, larger = better context</li>
+  </ul>
+
+  <h3 class="h3">Resources</h3>
+  <table>
+    <tr><th>Pri</th><th>Resource</th><th>Link</th></tr>
+    <tr><td class="key">KEY</td><td>OpenAI API Docs (quickstart + function calling)</td><td><a href="https://platform.openai.com/docs">platform.openai.com/docs</a></td></tr>
+    <tr><td class="key">KEY</td><td>Prompt Engineering Guide (few-shot, CoT, structured outputs)</td><td><a href="https://www.promptingguide.ai">promptingguide.ai</a></td></tr>
+    <tr><td class="key">KEY</td><td>Generative AI for Everyone — DeepLearning.AI (free)</td><td><a href="https://www.deeplearning.ai/courses/generative-ai-for-everyone/">deeplearning.ai/courses/generative-ai-for-everyone</a></td></tr>
+    <tr><td class="key">KEY</td><td>Chroma Docs — local vector DB for prototyping</td><td><a href="https://docs.trychroma.com">docs.trychroma.com</a></td></tr>
+    <tr><td>+</td><td>Andrej Karpathy — Build GPT from scratch (video)</td><td><a href="https://www.youtube.com/results?search_query=andrej+karpathy+build+gpt">youtube.com</a></td></tr>
+    <tr><td>+</td><td>RAG Techniques — curated implementations (Nir Diamant)</td><td><a href="https://github.com/NirDiamant/RAG_Techniques">github.com/NirDiamant/RAG_Techniques</a></td></tr>
+    <tr><td>+</td><td>Attention Is All You Need (paper) — intuition only</td><td><a href="https://arxiv.org/abs/1706.03762">arxiv.org/abs/1706.03762</a></td></tr>
+  </table>
+
+  <div class="milestone">
+    <div class="m-tag">■■ MILESTONE: RAG Document Chatbot</div>
+    <ul class="list">
+      <li>Build a chatbot that answers questions exclusively from your own documents (PDFs, markdown files)</li>
+      <li>Refuse to answer questions not covered by the docs</li>
+      <li>Use a chunking strategy you can justify</li>
+      <li>Include a simple CLI or Streamlit UI</li>
+      <li>Log all inputs and outputs from day one</li>
+      <li>Include a basic eval script checking answer relevance</li>
+    </ul>
+    <div class="skills"><b>Skills:</b> LLM APIs · Embeddings · Vector DBs · RAG · Evaluation mindset</div>
+  </div>
+</section>
+
+<!-- PHASE 2 -->
+<section>
+  <div class="phase-banner" style="background:var(--p2);">
+    <div><div class="tag">Phase 2</div><div class="name">Rapid Prototyping + Customer Discovery</div></div>
+    <div class="weeks">Weeks 4–7</div>
+  </div>
+  <p class="goal">Goal: Build working prototypes fast, communicate AI capabilities to non-technical stakeholders, and map customer pain to AI use cases.</p>
+
+  <h3 class="h3">Rapid Prototyping Tools</h3>
+  <ul class="list">
+    <li>Streamlit: multi-page apps, file uploads, session state, chat UI components</li>
+    <li>Gradio: quick model demos, custom interfaces</li>
+    <li>FastAPI: lightweight backend for AI features</li>
+    <li>Discipline: working demo in &lt; 2 days before writing a single line of production code</li>
+  </ul>
+
+  <h3 class="h3">Customer Discovery Framework</h3>
+  <ul class="list">
+    <li>Map customer pain → AI use case → feasibility check</li>
+    <li>Discovery questions: What's the manual step that takes the most time? Where do errors happen most?</li>
+    <li>Feasibility check: Is this a retrieval problem (RAG)? A classification problem? A generation problem?</li>
+    <li>DARE framework: Define (scale, SLA, data volume) · Architect (solution design) · Risks (failure modes) · Evolution (how it grows)</li>
+  </ul>
+
+  <div class="newbox">
+    <div class="flag">New — Scoping & SOWs</div>
+    <p style="margin-bottom:6px;">The skill that actually separates an FDE from an engineer who happens to talk to customers: sizing an engagement <i>before</i> a line of code exists.</p>
+    <ul class="list">
+      <li>Discovery call → scope doc: problem statement, in-scope vs out-of-scope, assumptions, dependencies</li>
+      <li>Effort estimation: T-shirt size (S/M/L) mapped to weeks, then sanity-check against your own Phase 1–2 build speed</li>
+      <li>A one-page Statement of Work (SOW): deliverables, timeline, what "done" looks like, client-side dependencies (data access, SME time)</li>
+      <li>Say what you will NOT build — scope creep is the #1 killer of FDE engagements</li>
+    </ul>
+  </div>
+
+  <div class="newbox">
+    <div class="flag">New — ROI & Business Case Framing</div>
+    <p style="margin-bottom:6px;">Explaining hallucinations gets you trust. Quantifying value gets you budget.</p>
+    <ul class="list">
+      <li>Convert time saved into money: (hours saved/week × hourly cost × team size) = annual value</li>
+      <li>Compare against the cost of the AI system: API costs + engineering time + maintenance</li>
+      <li>Frame accuracy trade-offs in business terms: "95% accuracy means 1 in 20 tickets needs human review — is that acceptable at your volume?"</li>
+      <li>Build one simple ROI slide per PoC — this is often the single artifact that gets a project greenlit</li>
+    </ul>
+  </div>
+
+  <h3 class="h3">Stakeholder Communication</h3>
+  <ul class="list">
+    <li>Explain hallucinations in plain English: "The model doesn't know what it doesn't know"</li>
+    <li>Set expectations: confidence scores, failure modes, when to show a human-in-the-loop</li>
+    <li>Demo framing: show what it gets right, show how it fails gracefully, show the fallback</li>
+  </ul>
+
+  <h3 class="h3">RAG at Scale (System Design)</h3>
+  <ul class="list">
+    <li>Metadata filtering: filter by date, source, department before vector search</li>
+    <li>Re-ranking: cross-encoder re-rank after initial retrieval</li>
+    <li>1M+ document architecture: sharding, approximate nearest neighbour (ANN) indexes</li>
+    <li>Hybrid search tuning: adjust BM25 vs dense retrieval weight by use case</li>
+  </ul>
+
+  <h3 class="h3">AI Product Patterns</h3>
+  <ul class="list">
+    <li>Summarisation, classification, extraction, generation — map use cases to patterns</li>
+    <li>When NOT to use AI: rule-based systems, simple search, structured data lookups</li>
+    <li>Human-in-the-loop design: when to ask for confirmation before acting</li>
+  </ul>
+
+  <h3 class="h3">Resources</h3>
+  <table>
+    <tr><th>Pri</th><th>Resource</th><th>Link</th></tr>
+    <tr><td class="key">KEY</td><td>Streamlit Docs — build data apps fast</td><td><a href="https://docs.streamlit.io">docs.streamlit.io</a></td></tr>
+    <tr><td class="key">KEY</td><td>FastAPI Docs</td><td><a href="https://fastapi.tiangolo.com">fastapi.tiangolo.com</a></td></tr>
+    <tr><td class="key">KEY</td><td>Prompt Engineering Course — DeepLearning.AI (free)</td><td><a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/">deeplearning.ai</a></td></tr>
+    <tr><td class="key">KEY</td><td>ByteByteGo — System Design (YouTube)</td><td><a href="https://www.youtube.com/@ByteByteGo">youtube.com/@ByteByteGo</a></td></tr>
+    <tr><td>+</td><td>System Design Primer — GitHub</td><td><a href="https://github.com/donnemartin/system-design-primer">github.com/donnemartin/system-design-primer</a></td></tr>
+    <tr><td>+</td><td>Gradio Docs</td><td><a href="https://www.gradio.app/docs">gradio.app/docs</a></td></tr>
+    <tr><td>+</td><td>Gaurav Sen — System Design (YouTube)</td><td><a href="https://www.youtube.com/@gkcs">youtube.com/@gkcs</a></td></tr>
+  </table>
+
+  <div class="milestone">
+    <div class="m-tag">■■ MILESTONE: Customer PoC Builder</div>
+    <ul class="list">
+      <li>Pick a real business use case (HR policy bot, support ticket classifier, contract summariser)</li>
+      <li>Takes a document corpus as input</li>
+      <li>Has a clear UI that a non-technical stakeholder can use in a live demo</li>
+      <li>Shows answer sources (which chunk was used)</li>
+      <li>Has a visible "I don't know" fallback</li>
+      <li>Includes a 1-slide explainer of how the system works — and a 1-slide ROI estimate</li>
+    </ul>
+    <div class="skills"><b>Skills:</b> Streamlit · RAG · Stakeholder communication · System Design · Scoping · ROI framing</div>
+  </div>
+</section>
+
+<!-- PHASE 3 -->
+<section>
+  <div class="phase-banner" style="background:var(--p3);">
+    <div><div class="tag">Phase 3</div><div class="name">Agents + Enterprise Integration</div></div>
+    <div class="weeks">Weeks 8–11</div>
+  </div>
+  <p class="goal">Goal: Build multi-step agentic workflows, connect to enterprise systems, and handle security, compliance, and reliability at production scale.</p>
+
+  <h3 class="h3">Agentic Fundamentals</h3>
+  <ul class="list">
+    <li>Function / Tool Calling: define a JSON schema → LLM decides when to call it → execute → feed result back</li>
+    <li>Agentic Loop Pattern: Observe → Think → Act → Repeat</li>
+    <li>ReAct (Reasoning + Acting): how agents plan and self-correct</li>
+    <li>Agent memory: Short-term (conversation history) + Long-term (vector store + structured DB)</li>
+    <li>Multi-step retrieval: agents that plan which docs to fetch, decide if they need more, self-correct when retrieval is poor</li>
+  </ul>
+
+  <h3 class="h3">Frameworks</h3>
+  <ul class="list">
+    <li>LangChain: chains, agents, memory, tool use — learn it now that you've built from scratch</li>
+    <li>LlamaIndex: data framework for LLM apps, great for complex RAG</li>
+    <li>LangGraph: stateful, multi-actor agent graphs — for complex multi-agent workflows</li>
+    <li>MCP (Model Context Protocol) vs REST gateway: MCP provides stateful context orchestration, not just an API proxy</li>
+  </ul>
+
+  <h3 class="h3">Enterprise Integration</h3>
+  <ul class="list">
+    <li>REST APIs with auth: OAuth 2.0, API keys, JWT</li>
+    <li>Enterprise connectors: Salesforce, ServiceNow, Confluence, Slack</li>
+    <li>Data pipelines: ingestion from SQL databases, SharePoint, Google Drive</li>
+    <li>Webhook patterns: idempotent endpoints, retry-safe event handling</li>
+    <li>Pagination patterns for large data fetches</li>
+  </ul>
+
+  <div class="newbox">
+    <div class="flag">New — On-Prem & Air-Gapped Deployment</div>
+    <p style="margin-bottom:6px;">This is where FDE work actually diverges from most AI engineering roles. Banks, hospitals, and government clients often can't send data to an external API — full stop.</p>
+    <ul class="list">
+      <li>Self-hosted model serving: vLLM, Ollama, TGI (Text Generation Inference) for open-weight models</li>
+      <li>VPC-only deployments: private endpoints, no public internet egress, client-controlled infra</li>
+      <li>Air-gapped environments: how to update a knowledge base and ship model updates with zero external connectivity</li>
+      <li>Trade-off conversation you must be able to have: self-hosted open-weight model (more control, more infra work) vs API-based frontier model (less control, faster to ship)</li>
+    </ul>
+  </div>
+
+  <div class="newbox">
+    <div class="flag">New — Durable Agent Orchestration</div>
+    <p style="margin-bottom:6px;">Once an agent runs for minutes or hours instead of one request-response cycle, you need durability, not just retries.</p>
+    <ul class="list">
+      <li>Temporal.io or Celery: durable workflow execution that survives crashes and restarts mid-task</li>
+      <li>Long-running agent state: checkpointing so a multi-hour workflow doesn't restart from zero on failure</li>
+      <li>When to reach for this: multi-step approval workflows, batch document processing, anything a human might pause and resume</li>
+    </ul>
+  </div>
+
+  <h3 class="h3">Security & Compliance (Critical for FDE)</h3>
+  <ul class="list">
+    <li>PII redaction before sending data to external LLM APIs</li>
+    <li>Metadata ACLs: user should only retrieve docs they have access to</li>
+    <li>Prompt injection via tool output — always pass tool results as role:tool, never role:user</li>
+    <li>Audit logging: who asked what, what was retrieved, what was returned</li>
+    <li>System prompt leakage prevention</li>
+  </ul>
+
+  <div class="newbox">
+    <div class="flag">New — Compliance Frameworks by Name</div>
+    <p style="margin-bottom:6px;">Clients will ask "are you SOC 2 compliant?" directly. Know the vocabulary even if legal handles the paperwork.</p>
+    <ul class="list">
+      <li><b>SOC 2</b> — data handling and security controls audit, the baseline enterprise clients expect from any vendor</li>
+      <li><b>HIPAA</b> — required for anything touching US healthcare data (PHI)</li>
+      <li><b>GDPR</b> — data residency, right to erasure, applies to EU user data regardless of where you're hosted</li>
+      <li>Your job isn't to be the compliance officer — it's to design systems (data residency, audit logs, access controls) that don't block the client's compliance sign-off</li>
+    </ul>
+  </div>
+
+  <h3 class="h3">Advanced System Design Patterns</h3>
+  <ul class="list">
+    <li>Idempotency keys: prevent duplicate tool calls on agent retries</li>
+    <li>Optimistic concurrency + pre-commit hash: handle race conditions when multiple agents write to shared state</li>
+    <li>Parallel agent state: branch-and-merge pattern — never write directly to shared state from parallel branches</li>
+    <li>Guardrails: input validation, output filtering, prompt injection defence</li>
+  </ul>
+
+  <h3 class="h3">Resources</h3>
+  <table>
+    <tr><th>Pri</th><th>Resource</th><th>Link</th></tr>
+    <tr><td class="key">KEY</td><td>Agentic AI Course — DeepLearning.AI (free)</td><td><a href="https://www.deeplearning.ai/courses/">deeplearning.ai/courses</a></td></tr>
+    <tr><td class="key">KEY</td><td>LangGraph Docs — stateful multi-actor agents</td><td><a href="https://langchain-ai.github.io/langgraph/">langchain-ai.github.io/langgraph</a></td></tr>
+    <tr><td class="key">KEY</td><td>Anthropic Tool Use Guide — official function-calling reference</td><td><a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use">docs.anthropic.com/tool-use</a></td></tr>
+    <tr><td class="key">KEY</td><td>LlamaIndex Docs — data framework for LLM apps</td><td><a href="https://docs.llamaindex.ai">docs.llamaindex.ai</a></td></tr>
+    <tr><td class="key">KEY</td><td>GenAI Agents — Nir Diamant's curated agent cookbook</td><td><a href="https://github.com/NirDiamant/GenAI_Agents">github.com/NirDiamant/GenAI_Agents</a></td></tr>
+    <tr><td>+</td><td>Temporal.io Docs — durable execution</td><td><a href="https://docs.temporal.io">docs.temporal.io</a></td></tr>
+    <tr><td>+</td><td>OWASP Top 10 for LLMs</td><td><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">owasp.org</a></td></tr>
+    <tr><td>+</td><td>vLLM Docs — self-hosted model serving</td><td><a href="https://docs.vllm.ai">docs.vllm.ai</a></td></tr>
+    <tr><td>+</td><td>LangChain Docs</td><td><a href="https://python.langchain.com">python.langchain.com</a></td></tr>
+  </table>
+
+  <div class="milestone">
+    <div class="m-tag">■■ MILESTONE: Autonomous Customer Support Agent</div>
+    <ul class="list">
+      <li>Build an agent that reads incoming support tickets</li>
+      <li>Classifies urgency (P1 / P2 / P3)</li>
+      <li>Pulls relevant documentation via RAG</li>
+      <li>Drafts a response grounded in docs</li>
+      <li>For P1 tickets: triggers a webhook to alert on-call</li>
+      <li>Evaluate with RAGAS and include a dashboard showing classification accuracy and retrieval quality</li>
+    </ul>
+    <p style="font-style:italic;color:var(--red-dim);font-size:14px;margin-top:10px;">Tip: When your agent produces wrong answers, 80% of the time the problem is retrieval quality, not the LLM.</p>
+    <div class="skills"><b>Skills:</b> Tool calling · Agentic loops · RAG · Webhooks · Security · Compliance basics · Evaluation</div>
+  </div>
+</section>
+
+<!-- PHASE 4 -->
+<section>
+  <div class="phase-banner" style="background:var(--p4);">
+    <div><div class="tag">Phase 4</div><div class="name">Evaluation + Production Handoff</div></div>
+    <div class="weeks">Weeks 12–15</div>
+  </div>
+  <p class="goal">Goal: Build robust evaluation pipelines, instrument AI systems for observability, and hand off production-grade solutions with proper documentation.</p>
+
+  <h3 class="h3">RAG Evaluation with RAGAS</h3>
+  <table>
+    <tr><th>Metric</th><th>What It Measures</th></tr>
+    <tr><td>Faithfulness</td><td>Is the answer grounded in retrieved context?</td></tr>
+    <tr><td>Answer Relevancy</td><td>Is the answer relevant to the question?</td></tr>
+    <tr><td>Context Precision</td><td>Are the retrieved chunks actually useful?</td></tr>
+    <tr><td>Context Recall</td><td>Did we retrieve all chunks needed to answer?</td></tr>
+    <tr><td>Answer Correctness</td><td>Is the answer factually correct vs ground truth?</td></tr>
+  </table>
+
+  <h3 class="h3">Retrieval Metrics</h3>
+  <table>
+    <tr><th>Metric</th><th>What It Measures</th></tr>
+    <tr><td>Recall@K</td><td>Are relevant docs in the top-K results?</td></tr>
+    <tr><td>Hit Rate</td><td>% of queries with at least one relevant doc retrieved</td></tr>
+    <tr><td>MRR (Mean Reciprocal Rank)</td><td>Position of the first relevant document</td></tr>
+    <tr><td>NDCG</td><td>Ranking quality of retrieved docs</td></tr>
+  </table>
+
+  <h3 class="h3">Golden Dataset</h3>
+  <ul class="list">
+    <li>A curated set of (query, expected answer, relevant context) triplets used as ground truth</li>
+    <li>Build via: manual annotation by domain experts, LLM-assisted synthesis + human review, DeepEval Synthesizer</li>
+    <li>Without a golden dataset, you cannot reliably measure quality over time</li>
+  </ul>
+
+  <h3 class="h3">Observability & Tracing</h3>
+  <ul class="list">
+    <li>Instrument every LLM call: trace ID, tokens used, latency, model version, cost</li>
+    <li>Tools: LangSmith, Langfuse, OpenTelemetry + custom sink</li>
+    <li>Observation strategy: full fidelity only for failures, retries, and high-latency calls; sample healthy traces</li>
+    <li>Latency profiling: time-to-first-token vs total latency; profile retrieval separately from generation</li>
+    <li>Use streaming to improve perceived performance</li>
+  </ul>
+
+  <h3 class="h3">Production Reliability</h3>
+  <ul class="list">
+    <li>Retry with exponential back-off</li>
+    <li>Handle rate-limit (429) and context-length errors gracefully</li>
+    <li>Circuit breakers for downstream tools</li>
+    <li>Graceful degradation: what happens when the LLM is unavailable?</li>
+    <li>Prompt caching: cache expensive prefix computations — supported natively by Anthropic & OpenAI (up to 90% cost reduction)</li>
+  </ul>
+
+  <h3 class="h3">LLMOps</h3>
+  <ul class="list">
+    <li>Prompt versioning: track prompt changes like code changes</li>
+    <li>A/B testing prompts in production: measure quality difference, not just traffic split</li>
+    <li>Shadow deployments: new model version runs alongside old, results compared offline</li>
+    <li>Rollback strategies: always have a previous prompt version ready</li>
+    <li>Non-determinism eval: measure success rate + p95 latency, never binary pass/fail</li>
+    <li>Memory systems: timestamp/version beats similarity score for factual updates</li>
+  </ul>
+
+  <h3 class="h3">Customer Handoff</h3>
+  <ul class="list">
+    <li>Runbooks: how to update the knowledge base, how to handle failures, escalation paths</li>
+    <li>Prompt versioning docs: what changed, why, what was the measured impact</li>
+    <li>Context management: tool-based retrieval over raw file injection in system prompt</li>
+    <li>SLA documentation: what the system can and cannot do</li>
+  </ul>
+
+  <h3 class="h3">Security & Compliance</h3>
+  <ul class="list">
+    <li>PII redaction before sending to external APIs</li>
+    <li>Data residency requirements: which region does the data stay in?</li>
+    <li>Model access controls: who can invoke which model?</li>
+    <li>Audit logging: immutable record of all AI decisions</li>
+  </ul>
+
+  <h3 class="h3">Resources</h3>
+  <table>
+    <tr><th>Pri</th><th>Resource</th><th>Link</th></tr>
+    <tr><td class="key">KEY</td><td>RAGAS Official Docs</td><td><a href="https://docs.ragas.io">docs.ragas.io</a></td></tr>
+    <tr><td class="key">KEY</td><td>LangSmith Docs — tracing, evaluation & prompt management</td><td><a href="https://docs.smith.langchain.com">docs.smith.langchain.com</a></td></tr>
+    <tr><td class="key">KEY</td><td>Langfuse — open-source LLM observability & evaluation</td><td><a href="https://langfuse.com">langfuse.com</a></td></tr>
+    <tr><td class="key">KEY</td><td>DeepEval Official Docs</td><td><a href="https://docs.confident-ai.com">docs.confident-ai.com</a></td></tr>
+    <tr><td class="key">KEY</td><td>MLOps Zoomcamp — DataTalksClub (free, practical LLMOps)</td><td><a href="https://github.com/DataTalksClub/mlops-zoomcamp">github.com/DataTalksClub/mlops-zoomcamp</a></td></tr>
+    <tr><td>+</td><td>Anthropic Prompt Caching Guide</td><td><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching">docs.anthropic.com/prompt-caching</a></td></tr>
+    <tr><td>+</td><td>DeepEval GitHub (CI/CD integration)</td><td><a href="https://github.com/confident-ai/deepeval">github.com/confident-ai/deepeval</a></td></tr>
+  </table>
+
+  <div class="milestone">
+    <div class="m-tag">■■ MILESTONE: Production-Grade AI Solution</div>
+    <p style="margin-bottom:8px;">Take your Week 8–11 customer support agent and make it production-ready:</p>
+    <ul class="list">
+      <li>Deploy to a cloud platform (Railway, Fly.io, or AWS ECS)</li>
+      <li>Full observability: traces, latency dashboard, cost per request</li>
+      <li>Prompt caching for system prompts</li>
+      <li>Graceful degradation when LLM is unavailable</li>
+      <li>CI eval gate with RAGAS metrics on every PR</li>
+      <li>Golden dataset (50+ Q&A pairs) for regression testing</li>
+      <li>Customer runbook + prompt versioning docs</li>
+      <li>Bonus: A/B test between two prompt variants and measure quality difference</li>
+    </ul>
+    <div class="skills"><b>Skills:</b> RAGAS · DeepEval · LangSmith/Langfuse · Prompt caching · LLMOps · Runbooks</div>
+  </div>
+</section>
+
+<!-- PHASE 5 -->
+<section>
+  <div class="phase-banner" style="background:var(--p5);">
+    <div><div class="tag">Phase 5</div><div class="name">Capstone, Portfolio & Job Prep</div></div>
+    <div class="weeks">Week 16</div>
+  </div>
+  <p class="goal">Goal: Present yourself as an engineer who can walk into an enterprise, understand a problem, and have a working AI solution demoed within a week.</p>
+
+  <h3 class="h3">What FDE Interviews Test</h3>
+  <p><b>Technical Round</b></p>
+  <ul class="list">
+    <li>Live system design: "Design a RAG system for a 10,000-employee company's internal knowledge base"</li>
+    <li>Practical coding: data processing, HashMap/Queue patterns, SQL</li>
+    <li>"How would you explain a hallucination to a VP of Engineering?" — communication</li>
+  </ul>
+
+  <p><b>Take-Home / Portfolio Review</b></p>
+  <ul class="list">
+    <li>Working demo deployed and accessible</li>
+    <li>Code quality: typed, tested, documented</li>
+    <li>Eval suite with metrics — can you prove your system works?</li>
+    <li>README that a non-technical stakeholder can follow</li>
+  </ul>
+
+  <p><b>Behavioural Round</b></p>
+  <ul class="list">
+    <li>"Tell me about a time you had to explain a technical limitation to a business stakeholder"</li>
+    <li>"Walk me through a PoC you built — what was the trade-off you made?"</li>
+    <li>"What would you do differently if you had 2x the time?"</li>
+  </ul>
+
+  <div class="newbox">
+    <div class="flag">New — Answering with STAR</div>
+    <p style="margin-bottom:6px;">Structure every behavioural answer this way — it's what interviewers are listening for, whether they say so or not.</p>
+    <ul class="list">
+      <li><b>Situation</b> — one sentence of context (the client, the constraint)</li>
+      <li><b>Task</b> — what you specifically owned</li>
+      <li><b>Action</b> — the decision you made and why (this is where trade-off reasoning shows up)</li>
+      <li><b>Result</b> — the outcome, ideally with a number attached</li>
+    </ul>
+  </div>
+
+  <div class="newbox">
+    <div class="flag">New — Who's Actually Hiring FDEs</div>
+    <ul class="list">
+      <li><b>Palantir</b> — where the role originated, still the deepest FDE bench</li>
+      <li><b>OpenAI & Anthropic</b> — forward-deployed / applied teams embedded with enterprise customers</li>
+      <li><b>Scale AI</b> — forward deployed engineering for enterprise AI deployments</li>
+      <li><b>Applied Intuition, Cohere</b> — similar embedded-engineer models for AI implementation</li>
+      <li>Search titles beyond "FDE": Solutions Engineer, Applied AI Engineer, Implementation Engineer often do near-identical work</li>
+    </ul>
+  </div>
+
+  <h3 class="h3">Capstone Resources</h3>
+  <table>
+    <tr><th>Pri</th><th>Resource</th><th>Link</th></tr>
+    <tr><td class="key">KEY</td><td>Chip Huyen — AI Engineering talks (YouTube)</td><td><a href="https://www.youtube.com/results?search_query=chip+huyen+ai+engineering">youtube.com</a></td></tr>
+    <tr><td class="key">KEY</td><td>Andrej Karpathy LLM Videos</td><td><a href="https://www.youtube.com/results?search_query=andrej+karpathy+llm">youtube.com</a></td></tr>
+    <tr><td class="key">KEY</td><td>LLMs From Scratch — Sebastian Raschka (model internals)</td><td><a href="https://github.com/rasbt/LLMs-from-scratch">github.com/rasbt/LLMs-from-scratch</a></td></tr>
+  </table>
+
+  <div class="milestone">
+    <div class="m-tag">■■ MILESTONE: End-to-End FDE Portfolio Demo</div>
+    <p style="margin-bottom:8px;">Build one flagship project that tells the whole story — from PoC to production:</p>
+    <ul class="list">
+      <li>1. Problem Statement — a real enterprise use case (internal knowledge assistant, contract analyser, incident summariser)</li>
+      <li>2. PoC — Streamlit demo, RAG pipeline, working in &lt; 48 hours</li>
+      <li>3. Agent Layer — tool calling, multi-step workflow, enterprise connector</li>
+      <li>4. Evaluation — RAGAS metrics, golden dataset, regression CI pipeline</li>
+      <li>5. Production — deployed, observable, prompt-cached, with runbook</li>
+      <li>6. Presentation — 5-minute demo video + slide deck for a non-technical audience</li>
+    </ul>
+    <div class="skills"><b>Skills:</b> This is your FDE portfolio centrepiece.</div>
+  </div>
+</section>
+
+<!-- BONUS PHASE -->
+<section>
+  <div class="phase-banner" style="background:var(--pb);">
+    <div><div class="tag">Phase Bonus</div><div class="name">DSA for the FDE Coding Round</div></div>
+    <div class="weeks">Parallel</div>
+  </div>
+  <p class="lead">FDE coding is <b>practical, not LeetCode-hard</b>. Medium difficulty, data-processing patterns. Focus time here is parallel to your main phases.</p>
+
+  <h3 class="h3">What They Actually Test</h3>
+  <table>
+    <tr><th>Category</th><th>Topics</th></tr>
+    <tr><td>Data Structures</td><td>HashMap / Set, Queue / Priority Queue, Stack</td></tr>
+    <tr><td>Algorithms</td><td>Sliding window, BFS/DFS for workflow graphs, binary search</td></tr>
+    <tr><td>SQL</td><td>JOINs, CTEs, Window functions, duplicate/missing record detection</td></tr>
+    <tr><td>API Design</td><td>Idempotent endpoints, pagination, rate limiting, webhook patterns</td></tr>
+  </table>
+  <p style="font-style:italic;color:var(--red-dim);font-size:14px;">Skip: Dynamic programming, segment trees, competitive graph theory.</p>
+
+  <h3 class="h3">Prep Plan</h3>
+  <table>
+    <tr><th>Pri</th><th>Resource</th><th>Link</th></tr>
+    <tr><td class="key">KEY</td><td>NeetCode 150 — medium tier focus</td><td><a href="https://neetcode.io">neetcode.io</a></td></tr>
+    <tr><td class="key">KEY</td><td>LeetCode SQL 50</td><td><a href="https://leetcode.com/studyplan/top-sql-50">leetcode.com/studyplan/top-sql-50</a></td></tr>
+    <tr><td class="key">KEY</td><td>Striver A2Z DSA Sheet</td><td><a href="https://takeuforward.org/strivers-a2z-dsa-course/">takeuforward.org</a></td></tr>
+    <tr><td>+</td><td>One API design mock (system design)</td><td>—</td></tr>
+  </table>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <h2 class="h2"><span class="sq blk"></span>Week-by-Week Timeline</h2>
+  <div class="tl-row"><div class="wk">Week 1</div><div>LLM APIs, tokens, embeddings, prompt engineering basics</div></div>
+  <div class="tl-row"><div class="wk">Week 2</div><div>Vector DBs (Chroma), RAG pipeline from scratch (no frameworks)</div></div>
+  <div class="tl-row"><div class="wk">Week 3</div><div>Hybrid search, chunking strategies, evaluation mindset → Milestone 1</div></div>
+  <div class="tl-row"><div class="wk">Week 4</div><div>Streamlit / Gradio prototyping, FastAPI basics</div></div>
+  <div class="tl-row"><div class="wk">Week 5</div><div>Customer discovery framework, DARE system design, scoping & SOWs</div></div>
+  <div class="tl-row"><div class="wk">Week 6</div><div>RAG at scale: metadata filtering, re-ranking, 1M+ doc architecture</div></div>
+  <div class="tl-row"><div class="wk">Week 7</div><div>Stakeholder communication, ROI framing, demo framing → Milestone 2</div></div>
+  <div class="tl-row"><div class="wk">Week 8</div><div>Function calling, agentic loops (ReAct pattern)</div></div>
+  <div class="tl-row"><div class="wk">Week 9</div><div>LangChain / LangGraph, multi-step retrieval, structured outputs</div></div>
+  <div class="tl-row"><div class="wk">Week 10</div><div>Enterprise connectors, OAuth, on-prem/VPC deployment, MCP vs REST gateway</div></div>
+  <div class="tl-row"><div class="wk">Week 11</div><div>Security (PII, prompt injection, ACLs), compliance basics, idempotency → Milestone 3</div></div>
+  <div class="tl-row"><div class="wk">Week 12</div><div>RAGAS evaluation, golden dataset generation, DeepEval</div></div>
+  <div class="tl-row"><div class="wk">Week 13</div><div>Observability: LangSmith / Langfuse, tracing, cost monitoring</div></div>
+  <div class="tl-row"><div class="wk">Week 14</div><div>Prompt caching, LLMOps, A/B testing, prompt versioning</div></div>
+  <div class="tl-row"><div class="wk">Week 15</div><div>Deploy, CI eval gate, customer runbook → Milestone 4</div></div>
+  <div class="tl-row" style="border-bottom:none;"><div class="wk">Week 16</div><div>Capstone polish, portfolio, STAR-based mock interviews → Ship it</div></div>
+</section>
+
+<!-- BOOKS -->
+<section>
+  <h2 class="h2"><span class="sq blk"></span>Essential Books</h2>
+  <p style="font-style:italic;color:var(--red-dim);font-size:14px;">Read these alongside the roadmap — they will permanently change how you think about building AI systems.</p>
+
+  <h3 class="h3">AI Engineering — Chip Huyen (O'Reilly, 2025)</h3>
+  <p>The definitive guide to building production AI systems. Covers the entire stack: LLM APIs, RAG, agents, evaluation, fine-tuning, deployment, and LLMOps. Written from an engineering perspective — not a tutorial, but a mental model upgrade. Every FDE candidate should read Part I (foundations) and Part III (building applications) before their first client engagement.</p>
+  <p><b>Why it matters for FDE:</b> It teaches you to think like an AI product engineer, not just an API caller. The evaluation and observability chapters directly map to what enterprise clients demand.</p>
+
+  <h3 class="h3">Designing Data-Intensive Applications — Martin Kleppmann (O'Reilly, 2017)</h3>
+  <p>The most important book for any engineer working at scale. Covers data models, storage engines, replication, partitioning, distributed systems, stream processing, and consistency. Every FDE faces these problems: How do we update our knowledge base in real-time? What happens when two agents write to the same record? How do we handle 1M+ documents?</p>
+  <p><b>Why it matters for FDE:</b> Enterprise clients run at scale. When your RAG system hits 1M documents or needs real-time updates, this book has the answers.</p>
+
+  <h3 class="h3">Further Reading (By Topic)</h3>
+  <table>
+    <tr><th>Topic</th><th>Book</th></tr>
+    <tr><td>LLM Internals</td><td>LLMs from Scratch — Sebastian Raschka (free on GitHub)</td></tr>
+    <tr><td>ML Systems</td><td>Machine Learning Systems Design — Chip Huyen</td></tr>
+    <tr><td>Software Architecture</td><td>Clean Architecture — Robert C. Martin</td></tr>
+    <tr><td>System Design</td><td>System Design Interview — Alex Xu (Vol 1 & 2)</td></tr>
+  </table>
+</section>
+
+<!-- SKILL STACK -->
+<section>
+  <h2 class="h2"><span class="sq blk"></span>Final Skill Stack</h2>
+  <table>
+    <tr><th>Category</th><th>Skills</th></tr>
+    <tr><td class="stack-cat">AI & LLMs</td><td>LLM APIs (OpenAI, Anthropic) · Prompt Engineering · RAG Pipelines · Embeddings</td></tr>
+    <tr><td class="stack-cat">Agents</td><td>Tool Calling · ReAct · LangChain / LangGraph · MCP · Durable orchestration</td></tr>
+    <tr><td class="stack-cat">Evaluation</td><td>RAGAS · DeepEval · Golden Datasets · Retrieval Metrics</td></tr>
+    <tr><td class="stack-cat">Prototyping</td><td>Streamlit · Gradio · FastAPI</td></tr>
+    <tr><td class="stack-cat">Production</td><td>LangSmith · Langfuse · Prompt Caching · LLMOps</td></tr>
+    <tr><td class="stack-cat">Enterprise</td><td>OAuth · Webhooks · Idempotency · Audit Logging · PII Redaction · On-prem/VPC deployment</td></tr>
+    <tr><td class="stack-cat">Compliance</td><td>SOC 2 · HIPAA · GDPR awareness · Data residency</td></tr>
+    <tr><td class="stack-cat">System Design</td><td>Distributed Systems · Vector DB at Scale · Agent State Management</td></tr>
+    <tr><td class="stack-cat">Business</td><td>Customer Discovery · Scoping & SOWs · ROI Framing · Demo Framing · Stakeholder Communication</td></tr>
+  </table>
+</section>
+
+</div>
+
+<footer>
+  <p><span class="name">Unnati Tripathi</span> · CEO & Co-Founder, Maester Labs</p>
+  <p style="margin-top:6px;">Instagram: <span class="handle">@aiwithunnati</span></p>
+  <p style="margin-top:10px; opacity:0.6;">© 2026 Unnati Tripathi. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
