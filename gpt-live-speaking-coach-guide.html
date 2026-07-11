@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turn GPT-Live Into Your English Speaking Coach — AI with Unnati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF1DE;
+    --red:#C4321E;
+    --dark:#171512;
+    --muted:#6b6459;
+    --card:#F3E7CE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--dark);
+    max-width:640px;
+    margin:0 auto;
+  }
+  header{
+    padding:28px 32px 20px;
+    border-bottom:1px solid rgba(0,0,0,0.08);
+  }
+  .brand{
+    font-family:'Anton',sans-serif;
+    color:var(--red);
+    font-size:28px;
+    letter-spacing:0.5px;
+    text-align:center;
+    margin-bottom:18px;
+  }
+  nav{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    font-size:13px;
+    letter-spacing:0.5px;
+    color:#4a463f;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  nav span:nth-child(2){color:var(--dark);}
+  .hero{
+    background:var(--red);
+    color:var(--cream);
+    padding:44px 32px 48px;
+  }
+  .byline{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:14px;
+    margin-bottom:22px;
+    color:#f4ddc9;
+  }
+  .pill{
+    background:rgba(255,255,255,0.14);
+    padding:6px 12px;
+    border-radius:5px;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.5px;
+  }
+  .tag{
+    display:inline-block;
+    background:var(--cream);
+    color:var(--red);
+    font-family:'Anton',sans-serif;
+    font-size:13px;
+    letter-spacing:1px;
+    padding:8px 16px;
+    margin-bottom:22px;
+  }
+  h1{
+    font-family:'Anton',sans-serif;
+    font-size:44px;
+    line-height:1.05;
+    letter-spacing:0.5px;
+    margin-bottom:22px;
+  }
+  .hero p{
+    font-size:16px;
+    line-height:1.6;
+    color:#f7e6d3;
+    max-width:520px;
+  }
+  section{
+    padding:36px 32px;
+  }
+  .box{
+    background:var(--card);
+    border-left:5px solid #8a8060;
+    padding:22px 24px;
+    border-radius:2px;
+  }
+  .label{
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:700;
+    color:#6f6a4f;
+    margin-bottom:10px;
+  }
+  .box p{
+    font-size:15px;
+    line-height:1.65;
+    color:#3a362c;
+  }
+  .box p + p{margin-top:14px;}
+  .redblock{
+    background:var(--red);
+    color:var(--cream);
+    padding:34px 28px;
+    border-radius:2px;
+  }
+  .redblock .eyebrow{
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#f2c9b8;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .redblock h2{
+    font-family:'Anton',sans-serif;
+    font-size:24px;
+    letter-spacing:0.5px;
+    margin-bottom:14px;
+    line-height:1.15;
+  }
+  .redblock p{
+    font-size:14.5px;
+    line-height:1.6;
+    color:#f7e6d3;
+  }
+  ol.steps{
+    margin-top:18px;
+    padding-left:0;
+    list-style:none;
+    counter-reset:step;
+  }
+  ol.steps li{
+    counter-increment:step;
+    display:flex;
+    gap:14px;
+    margin-bottom:16px;
+    align-items:flex-start;
+  }
+  ol.steps li::before{
+    content:counter(step);
+    font-family:'Anton',sans-serif;
+    background:var(--cream);
+    color:var(--red);
+    min-width:28px;
+    height:28px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    flex-shrink:0;
+  }
+  ol.steps li div{font-size:14.5px;line-height:1.55;color:#f7e6d3;}
+  ol.steps li strong{color:#fff;}
+  .note{
+    margin-top:20px;
+    font-size:13px;
+    color:#f2c9b8;
+    line-height:1.55;
+    border-top:1px solid rgba(255,255,255,0.2);
+    padding-top:16px;
+  }
+  .source{
+    margin:0 32px 36px;
+    background:#F3E7CE;
+    border-left:4px solid var(--red);
+    padding:18px 20px;
+    font-size:14px;
+    line-height:1.6;
+  }
+  .source a{color:var(--red);font-weight:600;text-decoration:underline;}
+  .cta{
+    margin:0 32px 36px;
+    background:#fff;
+    border:2px solid var(--red);
+    padding:26px;
+    border-radius:2px;
+    text-align:center;
+  }
+  .cta .eyebrow{
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .cta h3{
+    font-family:'Anton',sans-serif;
+    font-size:20px;
+    margin-bottom:12px;
+  }
+  .cta p{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.55;}
+  .btn{
+    display:inline-block;
+    background:var(--red);
+    color:var(--cream);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.5px;
+    padding:14px 26px;
+    text-transform:uppercase;
+    border-radius:2px;
+    text-decoration:none;
+  }
+  footer{
+    padding:30px 32px 40px;
+    text-align:center;
+    border-top:1px solid rgba(0,0,0,0.08);
+  }
+  footer .name{
+    font-family:'Anton',sans-serif;
+    font-size:17px;
+    color:var(--dark);
+    letter-spacing:0.5px;
+  }
+  footer .title{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  footer .insta{
+    font-size:13px;
+    color:var(--red);
+    font-weight:600;
+    margin-top:8px;
+  }
+  footer .copyright{
+    font-size:12px;
+    color:#9a9587;
+    margin-top:18px;
+  }
+  .save-bar{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--dark);
+    padding:10px 32px;
+    text-align:center;
+  }
+  .save-bar button{
+    background:var(--red);
+    color:var(--cream);
+    border:none;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.5px;
+    padding:10px 22px;
+    border-radius:3px;
+    cursor:pointer;
+    text-transform:uppercase;
+  }
+  .save-bar button:hover{opacity:0.9;}
+</style>
+</head>
+<body>
+
+  <div class="save-bar">
+    <button onclick="downloadGuide()">⬇ Save This Guide</button>
+  </div>
+
+  <header>
+    <div class="brand">AI WITH UNNATI</div>
+    <nav>
+      <span>HOME</span>
+      <span>FREE GUIDES</span>
+      <span>BUILD WITH AI ▾</span>
+      <span>CONTACT ME</span>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="byline">
+      A free guide by&nbsp;<strong>Unnati Tripathi</strong>
+      <span class="pill">↗ INSTAGRAM</span>
+    </div>
+    <span class="tag">COMMUNICATION</span>
+    <h1>TURN GPT-LIVE INTO YOUR PERSONAL ENGLISH SPEAKING COACH</h1>
+    <p>Being disgustingly well spoken isn't optional anymore — especially if you want to work in AI. Forward deployed engineers, founders, anyone shipping ideas: it doesn't matter how good your work is if you can't communicate it. Here's a five-minute-a-day hack using OpenAI's new GPT-Live voice model to fix that, for free.</p>
+  </div>
+
+  <section style="padding-bottom:0;">
+    <div class="box">
+      <div class="label">Why It Matters</div>
+      <p>In today's AI era, being able to communicate clearly is becoming as important as being able to build. The people who get ahead aren't always the most technically skilled — they're the ones who can explain their thinking, pitch an idea, and hold a room. If you can't get your point across to the right people, in the right way, it doesn't matter how good the idea is.</p>
+      <p>This is exactly why small, simple AI hacks like this one are so useful. You don't need an expensive course or a coach on retainer — you need five minutes a day and a tool that never gets tired of correcting you.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="redblock">
+      <div class="eyebrow">Get Started</div>
+      <h2>SET UP YOUR OWN SPEAKING COACH IN UNDER 2 MINUTES</h2>
+      <p>GPT-Live is OpenAI's new full-duplex voice model — it can listen and speak at the same time, like an actual phone call, instead of waiting for you to finish talking. Here's exactly how to set it up.</p>
+      <ol class="steps">
+        <li><div><strong>Download the app.</strong> Get ChatGPT from the <a href="https://apps.apple.com/app/chatgpt/id6448311069" style="color:#fff;">App Store</a> (iOS) or <a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" style="color:#fff;">Google Play</a> (Android) — or just go to <a href="https://chatgpt.com" style="color:#fff;">chatgpt.com</a> on web. Make sure it's updated to the latest version.</div></li>
+        <li><div><strong>Log in.</strong> A free account works. Paid plans (Go, Plus, Pro) get the full GPT-Live-1 model — Free gets GPT-Live-1 mini, which is still solid.</div></li>
+        <li><div><strong>Turn on Voice.</strong> Open a chat and tap the waveform icon in the message bar. Allow microphone access.</div></li>
+        <li><div><strong>Select Live.</strong> Go to Settings → Voice, and make sure "Live" is selected.</div></li>
+        <li><div><strong>Set it up in one line.</strong> Say: <em>"Be my English speaking coach — correct my grammar, pronunciation, tell me if I'm using too many words, or if I'm not being clear."</em></div></li>
+        <li><div><strong>Talk for 5 minutes.</strong> Your day, a presentation, a startup pitch, a job interview — anything. It corrects you in real time, and because it's full-duplex, it feels like a real conversation, not a stop-and-wait bot.</div></li>
+      </ol>
+      <div class="note">Note: Live isn't currently available in Temporary Chats, the desktop app, or custom GPTs — use the regular app or chatgpt.com in a normal chat.</div>
+    </div>
+  </section>
+
+  <div class="source">
+    <strong>Source:</strong> <a href="https://openai.com/index/introducing-gpt-live/" target="_blank">Introducing GPT-Live — OpenAI →</a><br>
+    <strong>Source:</strong> <a href="https://help.openai.com/en/articles/20001274-chatgpt-voice" target="_blank">ChatGPT Voice — OpenAI Help Center →</a>
+  </div>
+
+  <div class="cta">
+    <div class="eyebrow">Want More Simple AI Hacks?</div>
+    <h3>COMMENT "GPT" AND I'LL SEND YOU THIS GUIDE</h3>
+    <p>Follow for more stupidly simple AI use cases you can start using today — no fluff, just what actually works.</p>
+    <a href="#" class="btn">Follow @aiwithunnati →</a>
+  </div>
+
+  <footer>
+    <div class="name">UNNATI TRIPATHI</div>
+    <div class="title">Co-Founder &amp; CEO, Maester Labs</div>
+    <div class="insta">↗ Instagram: @aiwithunnati</div>
+    <div class="copyright">© 2026 Unnati Tripathi. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function downloadGuide(){
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gpt-live-speaking-coach-guide.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+
+
+</body></html>
