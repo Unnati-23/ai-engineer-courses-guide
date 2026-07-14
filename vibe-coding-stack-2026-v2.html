@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The 2026 Vibe Coding Stack — AI with Unnati</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#c62828;
+    --cream:#faf3e0;
+    --black:#1a1a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    font-family:'Poppins',sans-serif;
+    color:var(--black);
+    line-height:1.6;
+  }
+  h1,h2,h3,.headline{
+    font-family:'Anton',sans-serif;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    line-height:1.1;
+  }
+  a{color:inherit;}
+
+  /* NAV */
+  nav{
+    background:var(--cream);
+    padding:28px 20px 18px;
+    text-align:center;
+    border-bottom:1px solid rgba(0,0,0,0.08);
+  }
+  nav .brand{
+    color:var(--red);
+    font-size:clamp(28px,5vw,44px);
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+  }
+  nav .links{
+    margin-top:14px;
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  nav .links span{
+    color:#555;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+
+  /* HERO */
+  .hero{
+    background:var(--red);
+    color:var(--cream);
+    padding:60px 24px;
+  }
+  .hero-inner{max-width:760px;margin:0 auto;}
+  .hero .byline{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    font-size:15px;
+    margin-bottom:22px;
+    opacity:0.95;
+  }
+  .pill{
+    background:rgba(250,243,224,0.18);
+    padding:6px 14px;
+    border-radius:4px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .tag{
+    display:inline-block;
+    background:var(--cream);
+    color:var(--red);
+    padding:8px 16px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(36px,7vw,58px);
+    margin-bottom:22px;
+  }
+  .hero p{
+    font-size:17px;
+    max-width:640px;
+    opacity:0.97;
+  }
+
+  /* SOURCE / INTRO NOTE */
+  .note{
+    max-width:760px;
+    margin:36px auto;
+    padding:22px 26px;
+    background:#f3ecd8;
+    border-left:5px solid var(--red);
+    font-size:15px;
+  }
+  .note a{color:var(--red);text-decoration:underline;font-weight:600;}
+
+  /* SECTION WRAPPER */
+  section.stack-item{
+    max-width:760px;
+    margin:0 auto;
+    padding:40px 24px;
+    border-bottom:1px solid rgba(0,0,0,0.08);
+  }
+  .step-label{
+    color:var(--red);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .stack-item h2{
+    font-size:clamp(24px,4.5vw,34px);
+    margin-bottom:14px;
+    color:var(--black);
+  }
+  .stack-item .role{
+    display:inline-block;
+    background:var(--red);
+    color:var(--cream);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:5px 12px;
+    margin-bottom:16px;
+  }
+  .stack-item p{
+    font-size:15.5px;
+    margin-bottom:14px;
+    color:#333;
+  }
+  .stack-item ul{
+    margin:14px 0 14px 20px;
+    font-size:15px;
+    color:#333;
+  }
+  .stack-item li{margin-bottom:8px;}
+  .link-btn{
+    display:inline-block;
+    background:var(--red);
+    color:var(--cream);
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    padding:12px 22px;
+    text-decoration:none;
+    margin-top:8px;
+  }
+
+  /* ROADMAP BLOCK - red bg */
+  .roadmap{
+    background:var(--red);
+    color:var(--cream);
+    padding:60px 24px;
+  }
+  .roadmap-inner{max-width:760px;margin:0 auto;}
+  .roadmap h2{
+    font-size:clamp(28px,5vw,40px);
+    margin-bottom:30px;
+  }
+  .roadmap-step{
+    background:rgba(250,243,224,0.08);
+    border-left:4px solid var(--cream);
+    padding:20px 22px;
+    margin-bottom:18px;
+  }
+  .roadmap-step .num{
+    font-family:'Anton',sans-serif;
+    font-size:14px;
+    letter-spacing:1px;
+    opacity:0.8;
+    margin-bottom:6px;
+  }
+  .roadmap-step h3{
+    font-size:19px;
+    margin-bottom:8px;
+  }
+  .roadmap-step p{
+    font-size:14.5px;
+    opacity:0.95;
+  }
+
+  /* CTA CARD (cream card on red bg) */
+  .cta-wrap{background:var(--red);padding:0 24px 60px;}
+  .cta-card{
+    max-width:760px;
+    margin:0 auto;
+    background:var(--cream);
+    padding:40px 30px;
+  }
+  .cta-card .eyebrow{
+    color:var(--red);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .cta-card h3{
+    font-size:clamp(20px,4vw,28px);
+    margin-bottom:14px;
+    color:var(--black);
+  }
+  .cta-card p{
+    font-size:15px;
+    color:#333;
+    margin-bottom:20px;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--red);
+    color:var(--cream);
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    padding:14px 24px;
+    text-decoration:none;
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 20px;
+    color:#888;
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">AI WITH UNNATI</div>
+  <div class="links">
+    <span>Home</span>
+    <span>Free Guides</span>
+    <span>Build With AI</span>
+    <span>Contact Me</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="byline">
+      <span>A free guide by Unnati</span>
+      <span class="pill">↗ Instagram: @aiwithunnati</span>
+    </div>
+    <div class="tag">VIBE CODING STACK</div>
+    <h1>The 2026 Vibe Coding Stack</h1>
+    <p>Five tools, one workflow. This is the exact stack builders are using in 2026 to go from idea to deployed product — no traditional coding background required. Below: what each tool does, where to get it, and the roadmap for learning them in order.</p>
+  </div>
+</div>
+
+<div class="note">
+  <strong>How to use this guide:</strong> Follow the roadmap at the bottom in order. Each tool has one job in the stack — trying to skip steps (like deploying before debugging) is where most people get stuck.
+</div>
+
+<!-- 1. CLAUDE CODE -->
+<section class="stack-item">
+  <div class="step-label">Step 01</div>
+  <span class="role">Vibe Coding</span>
+  <h2>Claude Code</h2>
+  <p>Your terminal-based AI coding agent. This is where the actual "vibe coding" happens — you describe what you want in plain English, and Claude Code writes, edits, and runs the code directly in your project.</p>
+  <ul>
+    <li>Install via the native installer (or npm) and run it straight from your terminal</li>
+    <li>Give it a CLAUDE.md file with project rules so it stays consistent</li>
+    <li>Use it to scaffold features, refactor code, and write tests</li>
+  </ul>
+  <a class="link-btn" href="https://claude.com/product/claude-code" target="_blank">Get Claude Code →</a>
+</section>
+
+<!-- 2. CURSOR -->
+<section class="stack-item">
+  <div class="step-label">Step 02</div>
+  <span class="role">Code Editor</span>
+  <h2>Cursor</h2>
+  <p>An AI-native code editor built on VS Code. This is where you actually live while building — reviewing what Claude Code wrote, making manual tweaks, and using inline AI chat for quick fixes.</p>
+  <ul>
+    <li>Download and sign in, then open your project folder</li>
+    <li>Use Cmd+K for inline edits and Cmd+L for chat with your codebase</li>
+    <li>Works alongside Claude Code — one writes, the other lets you review</li>
+  </ul>
+  <a class="link-btn" href="https://cursor.com" target="_blank">Get Cursor →</a>
+</section>
+
+<!-- 3. V0 -->
+<section class="stack-item">
+  <div class="step-label">Step 03</div>
+  <span class="role">Frontend</span>
+  <h2>v0 by Vercel</h2>
+  <p>Generates production-ready React, Tailwind, and shadcn/ui code from a text prompt or screenshot. This is your frontend shortcut — instead of hand-coding components, describe the screen and v0 builds it.</p>
+  <ul>
+    <li>Prompt it with the page or component you need ("pricing page with 3 tiers")</li>
+    <li>Copy the code or pull it into your project via the CLI</li>
+    <li>Iterate by chatting — ask it to change layout, colors, or spacing</li>
+  </ul>
+  <a class="link-btn" href="https://v0.dev" target="_blank">Try v0 →</a>
+</section>
+
+<!-- 4. SUPABASE -->
+<section class="stack-item">
+  <div class="step-label">Step 04</div>
+  <span class="role">Backend</span>
+  <h2>Supabase</h2>
+  <p>Your backend, database, and auth — without setting up a server. It's Postgres plus a full backend toolkit, and it plugs into your Claude Code / Cursor workflow with one API key.</p>
+  <ul>
+    <li>Create a free project and grab your API URL + publishable key (formerly called the "anon key")</li>
+    <li>Use it for database tables, user auth, storage, and edge functions</li>
+    <li>Paste your schema into Claude Code so it can write matching queries</li>
+  </ul>
+  <a class="link-btn" href="https://supabase.com" target="_blank">Get Supabase →</a>
+</section>
+
+<!-- 5. CLAUDE DEBUGGING -->
+<section class="stack-item">
+  <div class="step-label">Step 05</div>
+  <span class="role">Debugging</span>
+  <h2>Claude — Debugging</h2>
+  <p>Before you ship, this is where bugs get caught. Paste error messages, stack traces, or weird behavior straight into Claude (chat or Claude Code) and have it trace the root cause instead of guessing.</p>
+  <ul>
+    <li>Give it the exact error + the relevant file, not just a screenshot</li>
+    <li>Ask it to explain the bug before fixing it — you'll learn faster</li>
+    <li>Use Claude Code's terminal access to actually run and re-test the fix</li>
+  </ul>
+  <a class="link-btn" href="https://claude.ai" target="_blank">Open Claude →</a>
+</section>
+
+<!-- 6. VERCEL DEPLOYMENT -->
+<section class="stack-item" style="border-bottom:none;">
+  <div class="step-label">Step 06</div>
+  <span class="role">Deployment</span>
+  <h2>Vercel — Deployment</h2>
+  <p>The last step: shipping your project live. Connect your GitHub repo and Vercel handles hosting, builds, and your production URL — with every push auto-deploying.</p>
+  <ul>
+    <li>Connect your GitHub repo in one click</li>
+    <li>Add your Supabase environment variables in project settings</li>
+    <li>Every git push auto-builds and deploys a new live version</li>
+  </ul>
+  <a class="link-btn" href="https://vercel.com" target="_blank">Deploy on Vercel →</a>
+</section>
+
+<!-- ROADMAP -->
+<div class="roadmap">
+  <div class="roadmap-inner">
+    <h2>The Roadmap: What to Learn, In Order</h2>
+
+    <div class="roadmap-step">
+      <div class="num">Week 1</div>
+      <h3>Learn to prompt, not code</h3>
+      <p>Install Claude Code + Cursor. Spend the first week just describing features in plain English and watching how Claude Code structures a project. Don't touch the code manually yet.</p>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="num">Week 2</div>
+      <h3>Build your first UI</h3>
+      <p>Use v0 to generate 2–3 full pages. Learn how to iterate on a prompt instead of starting over — this is 80% of using v0 well.</p>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="num">Week 3</div>
+      <h3>Connect a real backend</h3>
+      <p>Set up Supabase. Learn tables, auth, and how to describe your schema to Claude Code so it writes correct queries against it.</p>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="num">Week 4</div>
+      <h3>Debug like it's a skill</h3>
+      <p>Stop pasting errors and asking "fix this." Start asking Claude to explain the bug first. This is what separates people who get stuck from people who ship.</p>
+    </div>
+
+    <div class="roadmap-step">
+      <div class="num">Week 5</div>
+      <h3>Ship it</h3>
+      <p>Push to GitHub, connect Vercel, add your env variables, and deploy. Your first live URL is the finish line — everything after this is iteration.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cta-wrap">
+  <div class="cta-card">
+    <div class="eyebrow">Follow Along</div>
+    <h3>More vibe coding breakdowns on Instagram</h3>
+    <p>I post the tool comparisons, workflow fixes, and stack updates that don't make it into the long-form guides. Follow along there first.</p>
+    <a class="cta-btn" href="https://instagram.com/aiwithunnati" target="_blank">@aiwithunnati on Instagram →</a>
+  </div>
+</div>
+
+<footer>
+  © 2026 Unnati Tripathi. All rights reserved.
+</footer>
+
+</body>
+</html>
